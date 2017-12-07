@@ -69,6 +69,7 @@ demo如下：
         query.setdefault("pay", "")
         return "%s?%s" % (next_page_url, urlencode(query))
 ```
+
 # item_partten
 几乎所有的网页都可以通过xpath来获取item
 
@@ -76,7 +77,9 @@ demo
 ```
 item_pattern = ('//span[@class="song-title "]/a[1]/@href',)
 ```
+
 如果实在无法获取，可以能过重写extract_item_urls获取
+
 ```
     def extract_item_urls(self, response):
         """
