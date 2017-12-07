@@ -50,7 +50,8 @@ demo如下
     - 第二组用来匹配自增数字
     - 第三组来匹配自增数字后面可能存在的部分（可为空）
 比如 http://www.timberland.com.hk/en/men-apparel-shirts，他的第二页变成了http://www.timberland.com.hk/en/men-apparel-shirts/page/2/，那么其中第一组就是/page/， 第二组是2（缺省页+1）, 第三组是/。
-```
+
+
 对于以上无法解决的翻页，可以通过重写page_url来解决
 
 demo如下：
