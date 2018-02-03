@@ -11,5 +11,5 @@
   - item_loader: 用来抽取下次请求中字段的item_loader，如果下次请求返回子item，则此item_loader必须是子item构造的item_loader，如`CustomLoader(item=AuthorItem())`
   - request_meta: 组建`Scrapy.Request`所需要的`kwargs`。type: dict
 ### 5 下次请求所回调的enrich函数名称为 `enrich_'prop'`。比如：`enrich_author`。
-### 6 可以为spider类提供一个`need_duplicate`方法用来去重，传入详情页链接url,返回用来判定重复的部分。比如两件链接很像`https://jd.item/12345`和`\http://jd.item/12345`，但链接是不同的，直接返回链接不可能判定重复，可用返回链接的共同部分12345，则去重成功。
+### 6 可以为spider类提供一个`need_duplicate`方法用来去重，传入详情页链接url,返回用来判定重复的部分。比如两件链接很像`https://jd.item/12345`和`http://jd.item/12345`，但链接是不同的，直接返回链接不可能判定重复，可用返回链接的共同部分12345，则去重成功。
 ### 7 可以重写基类的方法来实现个性化抓取
