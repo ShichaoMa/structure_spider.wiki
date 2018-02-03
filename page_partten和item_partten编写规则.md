@@ -1,5 +1,5 @@
 # page_partten
-现代的web网页中，翻页策略千变万化，框架的功能很难完全支持，目前框架支持4种翻页策略，几乎可以满足90以上网站的使用
+现代的web网页中，翻页策略千变万化，框架的功能很难完全支持，目前框架支持4种翻页策略，几乎可以满足90%以上网站的使用
 ### 使用xpath翻页
 使用xpath直接将网页中下一页的url匹配出来，这种方式最为常见，一些比较简单的网站会使用这种方式。此类情况一般是分类页响应时html中就已经包含下一页的链接信息，所以实现起来最容易。有些网站xpath可能会经常变来变去，所以这种策略支持同时配置多个xpath,不管变成什么样，总有一款适合你，不用担心会抓取重复，框架已实现了去重功能，
 
@@ -59,7 +59,7 @@ demo如下：
 ```
     def page_url(self, response):
         """
-        传入response， 返回下一面的链接
+        传入response， 返回下一页的链接
         """
         next_page_url = "http://music.baidu.com/data/user/getsongs"
         query = urldecode(urlparse(response.url).query)
@@ -72,7 +72,7 @@ demo如下：
 ```
 
 # item_partten
-几乎所有的网页都可以通过xpath来获取item
+几乎所有的网页都可以通过xpath来获取item（分类页上的所有项目）
 
 demo
 ```
@@ -93,4 +93,4 @@ item_pattern = ('//span[@class="song-title "]/a[1]/@href',)
         sel = Selector(text=html)
         return [response.urljoin(x) for x in set(sel.xpath("|".join(self.item_pattern)).extract())]
 ```
-例子中给出的是百度mp3网站抓取音乐项的方法。百度mp3第一页面可以直接通过配置item_pattern来获取，正如上一节所讲，百度第二页是通过ajax获取的，所以返回的数据是json格式，这与第一页不同，因此无法通过一个xpath_partten获取。通过重写extract_item_urls，对第一页和第二页分别抽取item连接。
+例子中给出的是百度mp3网站抓取音乐项的方法。百度mp3第一页面可以直接通过配置item_pattern来获取，正如上一节所讲，百度第二页是通过ajax获取的，所以返回的数据是json格式，这与第一页不同，因此直接无法通过一个xpath_partten获取，因为返回数据中包含一个html属性才是真正的页面数据。通过重写extract_item_urls，对第一页和第二页分别抽取item连接。
